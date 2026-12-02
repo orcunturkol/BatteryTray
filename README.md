@@ -42,6 +42,7 @@ the devices directly over USB HID and Bluetooth LE.
 | Keyboard lighting | ASUS ROG Azoth, Azoth Extreme, Azoth Extreme SE, Azoth X | *Experimental.* USB cable or Omni receiver (not Bluetooth); see below |
 | Earbuds | AirPods, AirPods Pro, Beats | From Bluetooth LE advertisements, 10 % steps |
 | Mouse / keyboard | Logitech wireless devices via Lightspeed / Unifying / Bolt (e.g. G305) | *Experimental.* Devices that only report a voltage or level are shown as approximate (~) |
+| Gamepad | Nintendo Switch Pro Controller, Joy-Con (L / R) | *Experimental.* Bluetooth. The controller reports only 5 levels, so the value is approximate (~). On a USB cable it is listed as cabled; a level there is not verified. BatteryTray sends one read-only battery query, nothing else |
 
 Brands not listed (Razer, SteelSeries, HyperX …) each use their own protocol and
 won't show up yet. Contributions welcome.

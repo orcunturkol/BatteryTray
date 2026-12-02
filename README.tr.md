@@ -40,6 +40,7 @@ cihazlarla doğrudan USB HID ve Bluetooth LE üzerinden konuşur.
 | Klavye aydınlatması | ASUS ROG Azoth, Azoth Extreme, Azoth Extreme SE, Azoth X | *Deneysel.* USB kablo ya da Omni alıcı (Bluetooth değil); aşağıya bak |
 | Kulak içi | AirPods, AirPods Pro, Beats | Bluetooth LE yayınından, 10'ar puanlık hassasiyet |
 | Fare / klavye | Lightspeed / Unifying / Bolt alıcılı Logitech cihazlar (ör. G305) | *Deneysel.* Sadece voltaj ya da seviye bildiren cihazlar yaklaşık (~) gösterilir |
+| Oyun kolu | Nintendo Switch Pro Controller, Joy-Con (Sol / Sağ) | *Deneysel.* Bluetooth. Kol yalnız 5 seviye bildirir, bu yüzden değer yaklaşıktır (~). USB kabloda kol "USB kablo" olarak listelenir, orada pil seviyesi doğrulanmadı. BatteryTray tek bir salt okunur pil sorgusu gönderir, başka bir şey göndermez |
 
 Listede olmayan markalar (Razer, SteelSeries, HyperX …) her biri farklı bir
 protokol kullandığı için şimdilik görünmez. Katkılara açık.
