@@ -321,6 +321,7 @@ internal sealed class TrayApp : ApplicationContext
     private DeviceStatus _asusKeyboard = new(DeviceKind.Keyboard, L.T("ASUS klavye", "ASUS keyboard"), null, false, "...", Present: false);
     private IReadOnlyList<DeviceStatus> _logitech = Array.Empty<DeviceStatus>();
     private IReadOnlyList<DeviceStatus> _xbox = Array.Empty<DeviceStatus>();
+    private IReadOnlyList<DeviceStatus> _switch = Array.Empty<DeviceStatus>();
     private readonly System.Windows.Forms.Timer _timer;
     private Icon? _currentIcon;
     private bool _busy;
@@ -522,6 +523,7 @@ internal sealed class TrayApp : ApplicationContext
         if (_airpods is not null) yield return ("airpods", _airpods);
         foreach (var d in _logitech) yield return ("logitech:" + d.Name, d);
         foreach (var d in _xbox) yield return ("xbox:" + d.Name, d);
+        foreach (var d in _switch) yield return ("switch:" + d.Name, d);
     }
 
     /// What the panel lists: only devices that report something (see DeviceFilter).
@@ -733,20 +735,21 @@ internal sealed class TrayApp : ApplicationContext
             var others = Task.Run(() =>
             {
                 DeviceStatus m, am, k, ak;
-                IReadOnlyList<DeviceStatus> lg;
+                IReadOnlyList<DeviceStatus> lg, sw;
                 try { m = RogMouse.Read(); } catch (Exception ex) { Log.W("mouse: " + ex); m = _mouse with { Percent = null, Note = L.T("Okunamadı", "Read failed") }; }
                 try { am = AtkMouse.Read(); } catch (Exception ex) { Log.W("ATK mouse: " + ex); am = _atkMouse with { Percent = null, Details = null, Note = L.T("Okunamadı", "Read failed") }; }
                 try { k = Keychron.Read(); } catch (Exception ex) { Log.W("keyboard: " + ex); k = _keyboard with { Percent = null, Note = L.T("Okunamadı", "Read failed") }; }
                 try { ak = AsusKeyboard.Read(); } catch (Exception ex) { Log.W("ASUS keyboard: " + ex); ak = _asusKeyboard with { Percent = null, Note = L.T("Okunamadı", "Read failed") }; }
                 try { lg = Logitech.Read(); } catch (Exception ex) { Log.W("Logitech: " + ex); lg = _logitech; }
-                return (m, am, k, ak, lg);
+                try { sw = SwitchController.Read(); } catch (Exception ex) { Log.W("Switch: " + ex); sw = _switch; }
+                return (m, am, k, ak, lg, sw);
             });
 
             var info = await Task.Run(() => _device.Read());
             UpdateHeadsetStatus(info);
             UpdateTrayIcon(info);   // update the icon as soon as the headset is read, don't wait for the others
 
-            (_mouse, _atkMouse, _keyboard, _asusKeyboard, _logitech) = await others;
+            (_mouse, _atkMouse, _keyboard, _asusKeyboard, _logitech, _switch) = await others;
             _asusKeyboard = KeepAsleepReading(_asusKeyboard);
             _xbox = XboxController.Read();
             try { _airpods = await AirPods.ReadAsync(); } catch (Exception ex) { Log.W("airpods: " + ex.Message); }
